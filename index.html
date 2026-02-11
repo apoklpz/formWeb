@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro para Crediário - Loja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Cadastro para Crediário</h1>
+            <p>Preencha os dados abaixo para solicitar seu crediário</p>
+        </div>
+
+        <form class="card" id="cadastroForm">
+            <!-- Seção de Dados Pessoais -->
+            <div class="form-section">
+                <h2 class="section-title">Dados Pessoais</h2>
+
+                <div class="form-group">
+                    <label for="nome" class="required">Nome completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Informe seu nome completo" required
+                        pattern="[A-Za-zÀ-ÿ\s]+" title="Por favor, use apenas letras e espaços">
+                    <div class="field-info">Seu nome completo como consta no documento</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cpf" class="required">CPF</label>
+                    <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="data_nascimento" class="required">Data de nascimento</label>
+                    <input type="date" id="data_nascimento" name="data_nascimento" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sexo" class="required">Sexo</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="masculino" name="sexo" value="masculino" required>
+                            <label for="masculino" style="margin-bottom: 0;">Masculino</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="feminino" name="sexo" value="feminino" required>
+                            <label for="feminino" style="margin-bottom: 0;">Feminino</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="outro" name="sexo" value="outro" required>
+                            <label for="outro" style="margin-bottom: 0;">Outro</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Contato -->
+            <div class="form-section">
+                <h2 class="section-title">Contato</h2>
+
+                <div class="form-group">
+                    <label for="telefone" class="required">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="required">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="endereco">Endereço completo</label>
+                    <textarea id="endereco" name="endereco" rows="4"
+                        placeholder="Digite seu endereço completo (rua, número, bairro, cidade, estado)"></textarea>
+                </div>
+            </div>
+
+            <!-- Seção de Informações do Crediário -->
+            <div class="form-section">
+                <h2 class="section-title">Informações do Crediário</h2>
+
+                <div class="form-group">
+                    <label for="renda" class="required">Renda mensal</label>
+                    <input type="number" id="renda" name="renda" placeholder="Ex: 3500.00" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profissao" class="required">Profissão</label>
+                    <input type="text" id="profissao" name="profissao" placeholder="Sua profissão" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="situacao_trabalho" class="required">Situação de trabalho</label>
+                    <select id="situacao_trabalho" name="situacao_trabalho" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="empregado">Empregado</option>
+                        <option value="autonomo">Autônomo</option>
+                        <option value="desempregado">Desempregado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="restricao" name="restricao">
+                        <label for="restricao" style="margin-bottom: 0;">Possui restrições no nome</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notas -->
+            <div class="notes">
+                <p><strong>Observações:</strong></p>
+                <p>Todos os campos marcados com * são obrigatórios.</p>
+                <p>Seus dados estão protegidos e serão utilizados apenas para análise de crédito.</p>
+            </div>
+
+            <!-- Botões de ação -->
+            <div class="button-group">
+                <button type="submit" class="btn-primary" id="btnCadastrar">Cadastrar</button>
+                <button type="reset" class="btn-secondary" id="btnLimpar">Limpar formulário</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Toast de notificação -->
+    <div class="toast" id="toastNotification">
+        <span id="toastMessage">✅ Cliente cadastrado com sucesso!</span>
+    </div>
+
+    <script src="./scripts.js"></script>
+</body>
+
+</html>
